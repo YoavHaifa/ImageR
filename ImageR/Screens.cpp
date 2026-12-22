@@ -2291,7 +2291,7 @@ void CScreens::ToggleSpecialWindow(const char * zDataName)
 		CMyTracer myTracer("CScreens::ToggleSpecialWindow", ++count);
 		CDisplayRectangle *pDR = NULL;
 		CMetaData * pData = FindDataByNameOrIndex(zDataName, &pDR);
-		if (pData)
+		if (pData && pDR)	// no rectangle yet (still being displayed): FillZoomedRaster would crash
 		{
 			pData->UpdatePageData();
 			pData->ToggleSpecialWindow();

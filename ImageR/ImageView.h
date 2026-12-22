@@ -23,6 +23,8 @@ public:
 	void ReadRegistry(void);
 	void MyErrExit (const char *zText);
     bool SetDisplayFiles(void);
+	// The data opens at its middle image, with the window of that image (pipe: "::middle")
+	void SetAtMiddle(const char *zName);
 
 	bool set_data_size (unsigned int ByteLength);
 

@@ -161,6 +161,7 @@ bool CImageView::SetDisplayFiles(void)
 		return false;
 
 	int iAtSubRect = 0;
+	bool bAtMiddle = false;	// "::middle": the next file opens at its middle image
 	int nFilesFound = 0;
 	{
 		CMyCriticalSpan(gScreens.mCritical, "CImageView::SetDisplayFiles");
@@ -185,6 +186,8 @@ bool CImageView::SetDisplayFiles(void)
 					if (gScreens.GetNDR() > 1)
 						OnAddDiff();
 				}
+				else if (sName == "middle")
+					bAtMiddle = true;
 				else if (sName.Left(2) == "at")
 				{
 					sName = sName.Right(sName.GetLength() - 2);
@@ -210,6 +213,9 @@ bool CImageView::SetDisplayFiles(void)
 				}
 				if (bOK)
 					nFilesFound++;
+				if (bOK && bAtMiddle)
+					SetAtMiddle(sName);
+				bAtMiddle = false;
 			}
 		}
 	}
@@ -219,6 +225,23 @@ bool CImageView::SetDisplayFiles(void)
 
     gScreens.Refresh();
     return true;
+}
+//---------------------------------------------------------------------
+void CImageView::SetAtMiddle(const char *zName)
+{
+	CMetaData *pData = gScreens.FindDataByName(zName);
+	if (!pData)
+		return;
+	CPosition *pPosition = pData->GetPosition();
+	if (pPosition)
+	{
+		pPosition->SetCurrent(pPosition->GetMiddle());
+		pData->ShouldUpdatePage();
+	}
+	// The first paint sets the window by the middle image (not by an earlier image or data)
+	CWindowParams *pWindowParams = pData->GetWindowParams();
+	if (pWindowParams)
+		pWindowParams->mbInitialized = false;
 }
 //---------------------------------------------------------------------
 CImageView::~CImageView()
