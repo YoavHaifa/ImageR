@@ -11,6 +11,8 @@
 #include "..\..\ImageRLib\FileNamePattern.h"
 #include "FileFactory.h"
 
+bool CPipeIF::umbKeepOpenAfterClientExit = false;
+
 CPipeIF::CPipeIF(const char *zName, CImageView *pViewer)
 : CPipeReader (zName)
 , mpViewer (pViewer)
@@ -23,7 +25,10 @@ CPipeIF::CPipeIF(const char *zName, CImageView *pViewer)
 {
     if (mhPipe == INVALID_HANDLE_VALUE)
         mpViewer->MyErrExit("CreatePipe");
-	SetExitOnError();
+	if (umbKeepOpenAfterClientExit)
+		SetStopOnClientExit();
+	else
+		SetExitOnError();
 }
 
 CPipeIF::~CPipeIF(void)

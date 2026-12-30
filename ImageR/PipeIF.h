@@ -12,6 +12,9 @@ public:
 
     bool GetFirstFileName (CString &sName);
 
+	// -keep_open: when the client closes the pipe, ImageR stays open (else it exits)
+	static bool umbKeepOpenAfterClientExit;
+
     static DWORD __stdcall StaticWaitImageThread (void  *p);
     DWORD __stdcall WaitImageThread (void);
 

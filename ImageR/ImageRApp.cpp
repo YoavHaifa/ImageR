@@ -244,6 +244,9 @@ void CImageRApp::ParseCommandLine(CImageView &dlg)
 	if (CMyWindows::ReadParameterFromCommandLine(msCommandLine, "-zoom", zoomFactor))
 		CZoomPanParams::SetInitialZoom(zoomFactor);
 
+	if (msCommandLine.Find("-keep_open") >= 0)
+		CPipeIF::umbKeepOpenAfterClientExit = true;
+
 	if (msCommandLine.Find("-disable_2d_leafing") >= 0)
 		CCtImages::umbAllow2DLeafing = false;
 
